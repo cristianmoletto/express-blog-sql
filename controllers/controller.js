@@ -1,7 +1,11 @@
 import connection from "../db.js";
 
 const index = (req, res) => {
-    res.json("index")
+    const query = `SELECT * FROM posts`
+    connection.query(query, (err, results) => {
+        res.json(results)
+    })
+    
 }
 
 const show = (req, res) => {
