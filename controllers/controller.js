@@ -13,24 +13,36 @@ const index = (req, res) => {
 
 // GESTIONE SHOW
 const show = (req, res) => {
-  res.json("show");
+  const { id } = req.params;
+
+  const query = 
+  `SELECT * 
+  FROM posts 
+  WHERE id = ?`;
+
+ connection.query(query, [id], (err, results) => {
+    const post = results[0];
+    if (err) {
+        console.log(err)
+    };
+    res.json(post)
+ })
 };
 
 // GESTIONE DESTROY
 const destroy = (req, res) => {
-    const {id} = req.params;
-    const query = `
+  const { id } = req.params;
+  const query = `
     DELETE
     FROM posts
     WHERE id = ?`;
 
-    connection.query(query, [id], (err) => {
-        if (err) {
-            console.log(err)
-        }
-        res.sendStatus(204)
-    })
-     
+  connection.query(query, [id], (err) => {
+    if (err) {
+      console.log(err);
+    }
+    res.sendStatus(204);
+  });
 };
 
 const controller = { index, show, destroy };
